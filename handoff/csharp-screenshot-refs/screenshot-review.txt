@@ -1,0 +1,51 @@
+C# docs screenshot review
+
+Workspace development mode
+Proposed placement: Project management: under the list explaining how C# Dev Kit chooses a load mode. Replace the existing placeholder with a screenshot of the real status and loaded project count, not a notification.
+Proposed alt text: C# Workspace Dev Mode in the status bar with one project loaded.
+Proposed target: docs/csharp/images/project-management/workspace-development-mode.png
+Exact candidate (relative to this capture folder): review/workspace-mode-status/media-7b8336a2-3028-4535-90d6-9001ad9263c3/prepared.png
+Candidate SHA-256: f946b0bc711690767ed7ab1a4fcdc1b504e8f73728f50abc2a039767b21e1cf5
+Preparation manifest SHA-256: 5259a5b359bbac7e69db0bd588eea846b0c450de7d71ab526bf766cf3ea2fd6b
+
+Explorer project menu
+Proposed placement: Project management: after the list of Explorer actions. Reuse in Debugging > Debug from the Explorer or C# Project Details.
+Proposed alt text: Explorer context menu for Bank.csproj with build, debug, and package management actions.
+Proposed target: docs/csharp/images/project-management/explorer-project-actions.png
+Exact candidate (relative to this capture folder): review/explorer-project-menu/media-89bca42c-6cc2-47e1-bf71-a88fcc3a3d87/prepared.png
+Candidate SHA-256: 4a575381c8a43ab3b617a93d2e1c9548997acfbf34bc01ef25bc5a8909f3bacb
+Preparation manifest SHA-256: 6714315d009820cb040d15a49b9c81a0f1e2374113d1585d0ab80a2ca35f3b98
+
+Solution File Management
+Proposed placement: Project management > Manage the projects in a solution: after the list of actions.
+Proposed alt text: Solution File Management submenu for Bank.slnx with New Project, Add Existing Project, and Remove Project from Active Solution.
+Proposed target: docs/csharp/images/project-management/solution-file-actions.png
+Exact candidate (relative to this capture folder): review/solution-file-management/media-f913f044-d504-4079-8687-70d51ff963e9/prepared.png
+Candidate SHA-256: 0b2827283d24320b4c5ac444c097b8b71b880c0ca268232059c9a39f93428ed7
+Preparation manifest SHA-256: 24f97a96e6e97970449a617834e2b75b50714abeded402944a9c5d1d6b8d2888
+
+C# Project Details
+Proposed placement: Project management > C# Project Details view: after the opening paragraph. Reuse in NuGet > Manage packages from C# Project Details.
+Proposed alt text: C# Project Details with Bank expanded, showing Serilog under Packages and the Add NuGet Package button.
+Proposed target: docs/csharp/images/project-management/project-details-packages.png
+Exact candidate (relative to this capture folder): review/project-details/media-614a6727-44df-448c-adc5-632a1d262fe8/prepared.png
+Candidate SHA-256: 553382735997f126c53ae52a9f2eff698d611502fe6b0c5a59e76c5671d62204
+Preparation manifest SHA-256: 6ec784ff8c0406f5ea9226e8a78195442a0f6d36b54989c9312d44fd8dfd4b4a
+
+NuGet package CodeLens (optional)
+Proposed placement: Edit MSBuild files > NuGet package CodeLens: replace the screenshot placeholder.
+Proposed alt text: CodeLens above the Serilog package reference showing the installed version, an available update, and the sample source.
+Proposed target: docs/csharp/images/msbuild-files/nuget-package-codelens.png
+Exact candidate (relative to this capture folder): review/nuget-codelens/media-90542c86-743b-4dd6-92fb-73b0e6d3699d/prepared.png
+Candidate SHA-256: cbbec1c3f848d00f4e356c68e11e46edd905f99ea2b1bd0700ef72ec76e56db8
+Preparation manifest SHA-256: 54a08c6a8d13b73982dfc4c50db50a02f08c853230250824b459defcc76f5f15
+
+Capture notes
+Tool: vs-green driving-vscode-ui, interactive Playwright/Electron launch-repl.mjs. Fresh isolated macOS arm64 profile, 2x capture, Dark Modern.
+VS Code Stable 1.149.1, commit b26542a094470aaf60ce086474e7ff20588b3d0f; public C# Dev Kit 11.12.6 and C# 11.10.7 VSIX releases.
+Fixtures: two Bank console samples targeting net10.0. Add Bank.csproj to Bank.slnx and reference Serilog 4.3.0 in the solution fixture. The workspace fixture has no solution or packages. Restore using an approved NuGet mirror with a neutral source label (Example feed) for CodeLens.
+Menus: in the disposable profile set window.menuStyle to custom on macOS, where native menus are outside the Playwright DOM. Hide bin/obj and close Chat and Output. Right-click the exact Explorer treeitem by filename. For the solution, hover Solution File Management and wait for the real Add Existing Project menuitem. Capture the selected file and visible menu bounds together.
+Project Details: expand Bank, expand Packages, and hover its row until the inline Add NuGet Package action is visible.
+Workspace status: wait for C# Workspace Dev Mode and the Projects: 1 status item. Expand C# Project Details and hover Projects: 1. Wait for 1 project(s) loaded in the visible Monaco hover. The workspace startup notification was not reproduced in the no-solution fixture.
+CodeLens: open Bank.csproj and wait for both the package count and the real latest-version link on the package’s CodeLens row. Check that the neutral source label is visible. Capture only the project editor area.
+The PNGs were prepared and verified with the docs media helper from saved Playwright screenshots. These are private candidates, not a human approval or publication record.
